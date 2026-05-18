@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task Time Calendar</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Personal work rhythm</p>
+        <h1>Task Time Calendar</h1>
+        <p class="subtext">Track what you do, see where your time goes, and improve with evidence instead of guesswork.</p>
+      </div>
+      <div class="date-chip" id="todayLabel"></div>
+    </header>
+
+    <section class="grid top-grid">
+      <article class="card tracker-card">
+        <div class="section-heading">
+          <h2>Live tracker</h2>
+          <span id="runningBadge" class="badge idle">Idle</span>
+        </div>
+
+        <form id="taskForm" class="task-form">
+          <label for="taskName">Task name</label>
+          <div class="task-entry-row">
+            <input id="taskName" type="text" placeholder="e.g. Study, Coding, Exercise" autocomplete="off" required />
+            <button id="startBtn" type="submit">Start</button>
+          </div>
+        </form>
+
+        <div class="running-panel">
+          <p class="muted">Current task</p>
+          <h3 id="currentTaskName">Nothing running</h3>
+          <div id="liveTimer" class="live-timer">00:00:00</div>
+          <button id="stopBtn" class="danger" disabled>Stop task</button>
+        </div>
+      </article>
+
+      <article class="card summary-card">
+        <div class="section-heading">
+          <h2>Today</h2>
+        </div>
+        <div class="stat-grid">
+          <div class="stat">
+            <span>Total tracked</span>
+            <strong id="todayTotal">0h 0m</strong>
+          </div>
+          <div class="stat">
+            <span>Tasks</span>
+            <strong id="todayTaskCount">0</strong>
+          </div>
+          <div class="stat">
+            <span>Top task</span>
+            <strong id="todayTopTask">—</strong>
+          </div>
+          <div class="stat">
+            <span>Focus blocks</span>
+            <strong id="todaySessions">0</strong>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="grid middle-grid">
+      <article class="card calendar-card">
+        <div class="section-heading calendar-heading">
+          <button id="prevMonth" class="ghost">←</button>
+          <h2 id="calendarTitle"></h2>
+          <button id="nextMonth" class="ghost">→</button>
+        </div>
+        <div class="calendar-weekdays">
+          <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+        </div>
+        <div id="calendarGrid" class="calendar-grid"></div>
+      </article>
+
+      <article class="card day-card">
+        <div class="section-heading">
+          <h2 id="selectedDateTitle">Selected day</h2>
+        </div>
+        <div id="selectedDaySummary" class="selected-day-summary"></div>
+        <div id="dayEntries" class="entries"></div>
+      </article>
+    </section>
+
+    <section class="card analytics-card">
+      <div class="section-heading analytics-heading">
+        <h2>Analysis</h2>
+        <div class="range-tabs" id="rangeTabs">
+          <button data-range="day" class="active">Day</button>
+          <button data-range="week">Week</button>
+          <button data-range="month">Month</button>
+          <button data-range="year">Year</button>
+        </div>
+      </div>
+
+      <div class="analytics-layout">
+        <div>
+          <div id="rangeLabel" class="range-label"></div>
+          <div id="taskBreakdown" class="task-breakdown"></div>
+        </div>
+        <div>
+          <h3>Insights</h3>
+          <ul id="insights" class="insights"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card utility-card">
+      <div class="section-heading">
+        <h2>Data</h2>
+      </div>
+      <div class="utility-actions">
+        <button id="exportBtn" class="ghost">Export backup</button>
+        <label class="file-label ghost">
+          Import backup
+          <input id="importInput" type="file" accept="application/json" />
+        </label>
+        <button id="clearBtn" class="danger ghost-danger">Clear all data</button>
+      </div>
+    </section>
+  </main>
+
+  <template id="entryTemplate">
+    <div class="entry-row">
+      <div>
+        <strong class="entry-name"></strong>
+        <span class="entry-time"></span>
+      </div>
+      <span class="entry-duration"></span>
+    </div>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
